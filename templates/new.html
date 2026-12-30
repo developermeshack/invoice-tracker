@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}New invoice{% endblock %}
+{% block content %}
+<h1>New invoice</h1>
+<form method="post">
+  <label>Client <input name="client" value="{{ request.form.client }}" required></label>
+  <label>Due date <input type="date" name="due_on" value="{{ request.form.due_on }}" required></label>
+  {% set descriptions = request.form.getlist("description") %}
+  {% set quantities = request.form.getlist("quantity") %}
+  {% set prices = request.form.getlist("price") %}
+  <div class="scroll">
+    <table>
+      <tr><th>Item</th><th>Quantity</th><th>Price each (KSh)</th></tr>
+      {% for i in range(5) %}
+      <tr>
+        <td><input name="description" aria-label="Item {{ i + 1 }}" value="{{ descriptions[i] }}"></td>
+        <td><input name="quantity" aria-label="Quantity {{ i + 1 }}" type="number" min="1" value="{{ quantities[i] or 1 }}"></td>
+        <td><input name="price" aria-label="Price {{ i + 1 }}" inputmode="decimal" value="{{ prices[i] }}"></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <button>Save invoice</button>
+</form>
+{% endblock %}

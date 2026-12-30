@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Invoices</h1>
+<div class="figures">
+  <p>Still owed <strong>{{ owed | money }}</strong></p>
+  <p>Overdue <strong>{{ overdue | money }}</strong></p>
+</div>
+<a class="button" href="{{ url_for('new_invoice') }}">New invoice</a>
+<div class="scroll">
+  <table>
+    <tr><th>Client</th><th>Due</th><th>Total</th><th>Paid</th><th>Status</th></tr>
+    {% for invoice in invoices %}
+    <tr>
+      <td><a href="{{ url_for('view_invoice', invoice_id=invoice.id) }}">{{ invoice.client }}</a></td>
+      <td>{{ invoice.due_on }}</td>
+      <td>{{ invoice.total | money }}</td>
+      <td>{{ invoice.paid | money }}</td>
+      <td class="{{ status(invoice) }}">{{ status(invoice) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No invoices yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
